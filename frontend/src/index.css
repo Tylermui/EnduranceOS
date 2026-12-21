@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* Design tokens. Light/dark are selected steps from the same ramps (validated
+   with the dataviz palette checker), not an automatic inversion. */
+:root {
+  color-scheme: light;
+  --page: #f6f6f4;
+  --surface: #ffffff;
+  --surface-2: #f1f1ef;
+  --border: rgba(11, 11, 11, 0.1);
+  --text-1: #191919;
+  --text-2: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+
+  /* Discipline identity — fixed order, same entity = same color everywhere */
+  --swim: #257de0;
+  --bike: #f47230;
+  --run: #00b894;
+  --strength: #f2a600;
+  --other: #9a9a9a;
+
+  /* Training model + single-series health charts */
+  --fitness: #6a4ce2;
+  --fatigue: #ee7fac;
+  --accent: #6a4ce2;
+  --band: rgba(106, 76, 226, 0.12);
+
+  /* Status — reserved, always paired with an icon + label */
+  --good: #0aac23;
+  --good-text: #006c10;
+  --warning: #fbb315;
+  --serious: #f18a59;
+  --critical: #dc3c3d;
+  --diverge-pos: #257de0;
+  --diverge-neg: #ec4647;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0b0c0d;
+    --surface: #151719;
+    --surface-2: #1d2023;
+    --border: rgba(255, 255, 255, 0.08);
+    --text-1: #efefef;
+    --text-2: #9c9c9c;
+    --grid: #2a2d30;
+    --axis: #474747;
+    --swim: #338ced;
+    --bike: #e76624;
+    --run: #00a888;
+    --strength: #d28e05;
+    --other: #6f6f6f;
+    --fitness: #9887ef;
+    --fatigue: #e24d8b;
+    --accent: #9887ef;
+    --band: rgba(152, 135, 239, 0.16);
+    --good-text: #53c556;
+    --diverge-pos: #338ced;
+    --diverge-neg: #eb6263;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0c0d;
+  --surface: #151719;
+  --surface-2: #1d2023;
+  --border: rgba(255, 255, 255, 0.08);
+  --text-1: #efefef;
+  --text-2: #9c9c9c;
+  --grid: #2a2d30;
+  --axis: #474747;
+  --swim: #338ced;
+  --bike: #e76624;
+  --run: #00a888;
+  --strength: #d28e05;
+  --other: #6f6f6f;
+  --fitness: #9887ef;
+  --fatigue: #e24d8b;
+  --accent: #9887ef;
+  --band: rgba(152, 135, 239, 0.16);
+  --good-text: #53c556;
+  --diverge-pos: #338ced;
+  --diverge-neg: #eb6263;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--text-1);
+  --color-ink-2: var(--text-2);
+  --color-accent: var(--accent);
+  --color-good: var(--good-text);
+  --color-critical: var(--critical);
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--page);
+  color: var(--text-1);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recharts chrome */
+.recharts-cartesian-axis-tick-value {
+  fill: var(--text-2);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.recharts-tooltip-cursor {
+  stroke: var(--axis);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none; }
+}
